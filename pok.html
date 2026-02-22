@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บุคลากร - วิทยาลัยพณิชยการบางนา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8faff;
+            --header-blue: #003399;
+            --card-bg: #ffffff;
+            --text-main: #003399;
+            --text-sub: #555555;
+            --shadow: 0 10px 30px rgba(0, 51, 153, 0.08);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        [data-theme='dark'] {
+            --bg-color: #0f172a;
+            --header-blue: #1e293b;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            background: var(--card-bg);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .logo-section img { height: 50px; }
+        .logo-info { border-right: 2px solid #eee; padding-right: 20px; margin-right: 10px; }
+        .logo-text { font-weight: 700; font-size: 1.1rem; color: var(--header-blue); line-height: 1.2; }
+        [data-theme='dark'] .logo-text { color: white; }
+
+        .home-btn-highlight {
+            background: var(--header-blue);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 51, 153, 0.2);
+            transition: var(--transition);
+        }
+        .home-btn-highlight:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        /* --- Hero --- */
+        .hero {
+            background: linear-gradient(135deg, var(--header-blue) 0%, #001a4d 100%);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+        .hero h1 { font-size: 2.5rem; margin: 0; }
+
+        /* --- Container & Grid --- */
+        .container { max-width: 1200px; margin: -40px auto 100px; padding: 0 20px; }
+        
+        .category-label {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+        .category-label span {
+            background: var(--header-blue);
+            color: white;
+            padding: 10px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 51, 153, 0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Card Style --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .card:hover { transform: translateY(-12px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+        .card-img {
+            width: 150px; height: 190px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card b { 
+            display: block; font-size: 1.15rem; margin-bottom: 8px; 
+            line-height: 1.6; padding-top: 2px; 
+        }
+        .card span { color: var(--text-sub); font-size: 0.9rem; line-height: 1.4; }
+
+        /* --- Modal --- */
+        .modal {
+            display: none;
+            position: fixed; z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            align-items: center; justify-content: center;
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: var(--card-bg);
+            padding: 45px 30px;
+            border-radius: 35px;
+            text-align: center;
+            width: 90%; max-width: 400px;
+            position: relative;
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .modal-img { width: 180px; height: 230px; border-radius: 20px; object-fit: cover; margin-bottom: 20px; border: 4px solid var(--header-blue); }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 28px; cursor: pointer; color: var(--text-sub); }
+
+        #toggleBtn {
+            background: #f1f5f9; border: none; padding: 10px 18px; border-radius: 12px;
+            cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: 'Sarabun'; font-weight: 600;
+        }
+        [data-theme='dark'] #toggleBtn { background: #334155; color: white; }
+
+        @media (max-width: 600px) {
+            .logo-info { display: none; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-section">
+            <img src="https://rms.bncc.ac.th/files/99999_16112922220107.png" alt="BNCC Logo">
+            <div class="logo-info">
+                <span class="logo-text">วิทยาลัยพณิชยการบางนา<br><small>Bangna Commercial College</small></span>
+            </div>
+            <a href="bncc.html" class="home-btn-highlight"><span>🏠</span> หน้าหลัก</a>
+        </div>
+        <button id="toggleBtn">
+            <span id="themeIcon">🌙</span> <span id="themeText">โหมดมืด</span>
+        </button>
+    </nav>
+
+    <div class="hero">
+        <h1>บุคลากรทางการศึกษา</h1>
+    </div>
+
+    <div class="container">
+        <div class="category-label"><span>หัวหน้าแผนกวิชา</span></div>
+        
+        <div class="grid" id="headsGrid">
+            </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="m-img" class="modal-img" src="" alt="">
+            <h2 id="m-name" style="margin-bottom: 10px; line-height: 1.6;"></h2>
+            <p id="m-pos" style="color: var(--text-sub); font-size: 1.1rem;"></p>
+            <button onclick="closeModal()" style="margin-top:25px; padding: 10px 25px; border-radius: 10px; border:none; background: var(--header-blue); color:white; cursor:pointer;">ตกลง</button>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลบุคลากร
+        const heads = [
+            ['นายสมคิด มิตรอารีย์', 'หัวหน้าแผนกวิชาสามัญสัมพันธ์', 'https://rms.bncc.ac.th/files/importpic/3240100384555.jpg'],
+            ['นางสาวสายฝน อินอ่วม', 'หัวหน้าแผนกวิชาการจัดการโลจิสติกส์', 'https://rms.bncc.ac.th/files/importpic/3110100725175.jpg'],
+            ['นายสมโชค ราชบุรี', 'หัวหน้าแผนกวิชาการบัญชี', 'https://rms.bncc.ac.th/files/importpic/5801100025255.jpg'],
+            ['นายพรชัย ตุ่นแก้ว', 'หัวหน้าแผนกวิชาเทคโนโลยีสารสนเทศ', 'https://rms.bncc.ac.th/files/importpic/3500900233486.jpg'],
+            ['นางปุณณสิริ เทียนชัยสุธารัตน์', 'หัวหน้าแผนกวิชาการจัดการธุรกิจค้าปลีก', 'https://rms.bncc.ac.th/files/importpic/3200900519617.jpg'],
+            ['นางสุภาพร ภู่พัด', 'หัวหน้าแผนกวิชาการจัดการสำนักงาน', 'https://rms.bncc.ac.th/files/importpic/3650500109035.jpg'],
+            ['นางกุฎาพร วัฒนสินไพศาล', 'หัวหน้าแผนกวิชาการโรงแรม', 'https://rms.bncc.ac.th/files/importpic/1930500020213.jpg'],
+            ['นางสาวธัญลักษณ์ ธัญญานุกูล', 'หัวหน้าแผนกวิชาการจัดการประชุมและนิทรรศการ', 'https://rms.bncc.ac.th/files/importpic/1200600137356.jpg'],
+            ['นางสาวพัฒน์นรี ถาวรทวีพัฒน์', 'หัวหน้าแผนกวิชาภาษาต่างประเทศ', 'https://rms.bncc.ac.th/files/56600_23110220205228.jpeg'],
+            ['นางสาวปราชญา สุขวิเศษ', 'หัวหน้าแผนกวิชาการตลาด', 'https://rms.bncc.ac.th/files/56600_23110323233116.jpeg'],
+            ['นายธรรมนูญ กองกูล', 'หัวหน้าแผนกวิชาคอมพิวเตอร์ธุรกิจ', 'https://rms.bncc.ac.th/files/56600_2505010882244.jpeg'],
+            ['นายณัชพล ชุ่มเย็น', 'หัวหน้าแผนกวิชาอาหารและโภชนาการ', 'https://rms.bncc.ac.th/files/56600_26012313133616.jpg']
+        ];
+
+        // แสดงผลการ์ด
+        const grid = document.getElementById('headsGrid');
+        heads.forEach(h => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => openModal(h[0], h[1], h[2]);
+            card.innerHTML = `
+                <img class="card-img" src="${h[2]}" onerror="this.src='https://via.placeholder.com/150x190?text=No+Image'">
+                <b>${h[0]}</b>
+                <span>${h[1]}</span>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Modal Logic
+        function openModal(name, pos, img) {
+            document.getElementById('m-name').innerText = name;
+            document.getElementById('m-pos').innerText = pos;
+            document.getElementById('m-img').src = img;
+            document.getElementById('modal').classList.add('show');
+        }
+        function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+        // Theme Logic
+        const toggleBtn = document.getElementById('toggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            updateUI(true);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            let isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            updateUI(!isDark);
+        });
+
+        function updateUI(isDark) {
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            themeText.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+        }
+
+        window.onclick = (e) => { if(e.target.id === 'modal') closeModal(); }
+    </script>
+</body>
+</html>

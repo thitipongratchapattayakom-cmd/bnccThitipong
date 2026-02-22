@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิทยาลัยพณิชยการบางนา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ตั้งค่าตัวแปรสี (CSS Variables) --- */
+        :root {
+            --bg-body: #f8fafd;
+            --bg-card: #ffffff;
+            --bg-header: #ffffff;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --primary-blue: #0044cc;
+            --shadow: rgba(0,0,0,0.08);
+            --hero-gradient: linear-gradient(90deg, #1a4ab2 0%, #0d328c 100%);
+        }
+
+        /* --- สีสำหรับ Dark Mode --- */
+        [data-theme="dark"] {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --bg-header: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-sub: #b0b0b0;
+            --primary-blue: #4d89ff;
+            --shadow: rgba(0,0,0,0.3);
+            --hero-gradient: linear-gradient(90deg, #0f2a66 0%, #06163d 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Sarabun', sans-serif; transition: background 0.3s, color 0.3s; }
+        body { background-color: var(--bg-body); color: var(--text-main); }
+
+        /* --- 1. Header & Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background: var(--bg-header);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        
+        /* แก้ไขส่วนการแสดงผลโลโก้ */
+        .logo-img {
+            width: 60px; /* ปรับขนาดให้ชัดเจนขึ้นเล็กน้อย */
+            height: auto;
+            object-fit: contain;
+        }
+
+        .logo-text h2 { font-size: 1.2rem; color: var(--primary-blue); line-height: 1.2; }
+        .logo-text p { font-size: 0.8rem; color: var(--text-sub); }
+
+        /* ปุ่มสลับโหมด */
+        .theme-switch-wrapper { display: flex; align-items: center; }
+        .theme-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- 2. Hero Section --- */
+        .hero {
+            background: var(--hero-gradient);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; letter-spacing: 1px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; font-weight: 300; }
+
+        /* --- 3. Content Area --- */
+        .container { max-width: 1100px; margin: -50px auto 50px; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+        .card {
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px var(--shadow); }
+        .card .icon { font-size: 50px; margin-bottom: 20px; display: block; }
+        .card h3 { color: var(--primary-blue); margin-bottom: 10px; font-size: 1.3rem; }
+        .card p { color: var(--text-sub); font-size: 0.9rem; }
+
+        /* --- 4. Footer --- */
+        footer { text-align: center; padding: 40px 0; color: var(--text-sub); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="https://rms.bncc.ac.th/files/99999_16112922220107.png" alt="Logo BNCC" class="logo-img">
+            <div class="logo-text">
+                <h2>วิทยาลัยพณิชยการบางนา</h2>
+                <p>Bangna Commercial College</p>
+            </div>
+        </div>
+        
+        <div class="theme-switch-wrapper">
+            <button class="theme-btn" id="theme-toggle">
+                <span id="theme-icon">🌙</span> <span id="theme-text">โหมดมืด</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>ยินดีต้อนรับสู่เว็บไซต์ (ฐิติพงศ์ ราชแพทยาคม)</h1>
+    </section>
+
+    <div class="container">
+        <div class="grid">
+            <a href="po.html" class="card">
+                <span class="icon">👔</span>
+                <h3>คณะผู้บริหาร</h3>
+            </a>
+
+            <a href="pok.html" class="card">
+                <span class="icon">👩‍🏫</span>
+                <h3>บุคลากรทางการศึกษา</h3>
+            </a>
+
+            <a href="pa.html" class="card">
+                <span class="icon">📚</span>
+                <h3>แผนกวิชา</h3>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        
+        // ตรวจสอบ Theme เดิมที่เคยเลือกไว้
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            updateToggleUI(true);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                updateToggleUI(false);
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                updateToggleUI(true);
+            }
+        });
+
+        function updateToggleUI(isDark) {
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            themeText.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+        }
+    </script>
+
+</body>
+</html>

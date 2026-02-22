@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนกวิชา - วิทยาลัยพณิชยการบางนา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8faff;
+            --header-blue: #003399;
+            --card-bg: #ffffff;
+            --text-main: #003399;
+            --text-sub: #555555;
+            --shadow: 0 10px 30px rgba(0, 51, 153, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        [data-theme='dark'] {
+            --bg-color: #0f172a;
+            --header-blue: #1e293b;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            background: var(--card-bg);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .logo-section img { height: 50px; }
+        .logo-info { border-right: 2px solid #eee; padding-right: 20px; margin-right: 10px; }
+        .logo-text { font-weight: 700; font-size: 1.1rem; color: var(--header-blue); line-height: 1.2; }
+        [data-theme='dark'] .logo-text { color: white; }
+
+        .home-btn-highlight {
+            background: var(--header-blue);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 51, 153, 0.3);
+            transition: var(--transition);
+        }
+
+        /* --- Hero: ปรับ Padding ด้านล่างเพิ่มขึ้นเพื่อไม่ให้ตัวหนังสือบังส่วนเอียง --- */
+        .hero {
+            background: linear-gradient(135deg, var(--header-blue) 0%, #001a4d 100%);
+            color: white;
+            padding: 80px 20px 120px; /* เพิ่ม padding-bottom เป็น 120px */
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+            position: relative;
+        }
+        .hero h1 { font-size: 2.8rem; margin: 0; letter-spacing: 1px; }
+
+        /* --- Content Container: ปรับ Margin ให้เริ่มต่อจากส่วนเอียงพอดี --- */
+        .container { 
+            max-width: 1200px; 
+            margin: 20px auto 100px; /* เปลี่ยนจากค่าลบเป็นค่าบวก 20px */
+            padding: 0 20px; 
+            position: relative;
+            z-index: 10;
+        }
+
+        .dept-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 30px; 
+        }
+        
+        .dept-card {
+            background: var(--card-bg);
+            padding: 45px 30px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 51, 153, 0.05);
+        }
+        .dept-card:hover { 
+            transform: translateY(-12px); 
+            background: var(--header-blue); 
+        }
+        .dept-card h3 { 
+            margin: 20px 0 0; 
+            font-size: 1.35rem; 
+            color: var(--text-main); 
+            transition: 0.3s; 
+        }
+        .dept-card:hover h3 { color: white; }
+        .dept-icon { font-size: 3.5rem; margin-bottom: 10px; display: block; }
+
+        /* --- Theme Toggle --- */
+        #toggleBtn {
+            background: #f1f5f9; color: #0f172a; border: none; padding: 10px 20px;
+            border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+            font-family: 'Sarabun'; font-weight: 600; transition: var(--transition);
+        }
+        [data-theme='dark'] #toggleBtn { background: #334155; color: white; }
+
+        /* --- Modal --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px);
+            align-items: center; justify-content: center;
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: var(--card-bg); padding: 40px; border-radius: 35px;
+            width: 90%; max-width: 450px; text-align: center;
+        }
+        .course-item {
+            padding: 12px 18px; background: rgba(0, 51, 153, 0.05); 
+            margin-bottom: 10px; border-radius: 15px; color: var(--header-blue); 
+            font-weight: 600; text-align: left;
+        }
+        [data-theme='dark'] .course-item { background: rgba(255,255,255,0.05); color: #fff; }
+
+        @media (max-width: 600px) { 
+            .logo-info { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 60px 20px 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-section">
+            <img src="https://rms.bncc.ac.th/files/99999_16112922220107.png" alt="BNCC Logo">
+            <div class="logo-info">
+                <span class="logo-text">วิทยาลัยพณิชยการบางนา<br><small>Bangna Commercial College</small></span>
+            </div>
+            <a href="bncc.html" class="home-btn-highlight">
+                <span>🏠</span> หน้าหลัก
+            </a>
+        </div>
+        <button id="toggleBtn">
+            <span id="themeIcon">🌙</span> <span id="themeText">โหมดมืด</span>
+        </button>
+    </nav>
+
+    <div class="hero">
+        <h1>แผนกวิชา</h1>
+    </div>
+
+    <div class="container">
+        <div class="dept-grid" id="deptGrid"></div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="m-title" style="color: var(--header-blue); margin-bottom: 20px; font-size: 1.6rem;"></h2>
+            <div id="m-body"></div>
+            <button onclick="closeModal()" style="margin-top:25px; width:100%; padding:14px; background:var(--header-blue); color:white; border:none; border-radius:15px; font-weight:bold; cursor:pointer; font-family:'Sarabun'; font-size: 1rem;">ตกลง</button>
+        </div>
+    </div>
+
+    <script>
+        const departments = [
+            { name: "แผนกวิชาการบัญชี", icon: "📊", courses: ["ปวช. การบัญชี", "ปวส. การบัญชี", "ปริญญาตรี การบัญชี"] },
+            { name: "แผนกวิชาการตลาด", icon: "📈", courses: ["ปวช. การตลาด", "ปวส. การตลาด"] },
+            { name: "แผนกวิชาการจัดการเลขานุการ", icon: "📂", courses: ["ปวช. การจัดการสำนักงาน", "ปวส. การจัดการ"] },
+            { name: "แผนกวิชาคอมพิวเตอร์ธุรกิจ", icon: "💻", courses: ["ปวช. คอมพิวเตอร์ธุรกิจ", "ปวส. เทคโนโลยีธุรกิจดิจิทัล"] },
+            { name: "แผนกวิชาภาษาต่างประเทศ", icon: "🌍", courses: ["ปวช. ภาษาอังกฤษ", "ปวช. ภาษาจีน"] },
+            { name: "แผนกวิชาการโรงแรม", icon: "🏨", courses: ["ปวช. การโรงแรม", "ปวส. การโรงแรม"] },
+            { name: "แผนกวิชาการจัดประชุมและนิทรรศการ", icon: "🎪", courses: ["ปวส. การจัดประชุมฯ"] },
+            { name: "แผนกวิชาการจัดการโลจิสติกส์", icon: "🚚", courses: ["ปวช. โลจิสติกส์", "ปวส. โลจิสติกส์"] },
+            { name: "แผนกวิชาเทคโนโลยีสารสนเทศ", icon: "🌐", courses: ["ปวช. เทคโนโลยีสารสนเทศ", "ปวส. เทคโนโลยีสารสนเทศ"] }
+        ];
+
+        const grid = document.getElementById('deptGrid');
+        departments.forEach(d => {
+            const card = document.createElement('div');
+            card.className = 'dept-card';
+            card.onclick = () => {
+                document.getElementById('m-title').innerText = d.name;
+                document.getElementById('m-body').innerHTML = d.courses.map(c => `<div class="course-item">✅ ${c}</div>`).join('');
+                document.getElementById('modal').classList.add('show');
+            };
+            card.innerHTML = `<span class="dept-icon">${d.icon}</span><h3>${d.name}</h3>`;
+            grid.appendChild(card);
+        });
+
+        function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+        const toggleBtn = document.getElementById('toggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        toggleBtn.addEventListener('click', () => {
+            let isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            themeIcon.textContent = isDark ? '🌙' : '☀️';
+            themeText.textContent = isDark ? 'โหมดมืด' : 'โหมดสว่าง';
+        });
+
+        window.onclick = (e) => { if(e.target.id === 'modal') closeModal(); }
+    </script>
+</body>
+</html>
